@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-background: var(--bg-main);
+  --color-foreground: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+:root {
+  /* Default Light Mode */
+  --bg-main: #fafafa;
+  --text-main: #171717;
+  --text-muted: #525252;
+  --border-color: #e5e5e5;
+  --card-bg: #f5f5f5;
+  --accent: #3b82f6;
+}
+
+html.dark {
+  /* Dark Mode */
+  --bg-main: #0a0a0a;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-color: #27272a;
+  --card-bg: #111111;
+  --accent: #3b82f6;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .portrait-shadow {
+    filter: drop-shadow(0 0 1px var(--bg-main)) drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+  }
+  
+  .dark .portrait-shadow {
+    filter: drop-shadow(0 0 1px var(--bg-main)) drop-shadow(0 20px 40px rgba(0,0,0,0.35));
+  }
+  
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spin-slow-reverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  .animate-spin-slow {
+    animation: spin-slow 35s linear infinite;
+  }
+  .animate-spin-slow-reverse {
+    animation: spin-slow-reverse 35s linear infinite;
+  }
+  
+  @keyframes float-badge {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Utilities for smooth accordion expansion */
+.accordion-content {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
