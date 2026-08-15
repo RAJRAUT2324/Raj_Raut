@@ -29,7 +29,7 @@ export default function ProjectsSection() {
         </p>
       </div>
 
-      <div className="container mx-auto h-[450px] flex gap-2 w-full">
+      <div className="container mx-auto h-[600px] md:h-[450px] flex flex-col md:flex-row gap-2 w-full">
         {projects.map((project, index) => {
           const isExpanded = hoveredIndex === index;
           
@@ -37,8 +37,8 @@ export default function ProjectsSection() {
             <motion.div
               key={project.id}
               className={cn(
-                "relative h-full rounded-[2rem] overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]",
-                isExpanded ? "flex-[4] lg:flex-[6]" : "flex-[1] min-w-[60px] md:min-w-[80px]"
+                "relative rounded-[2rem] overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] w-full md:h-full md:w-auto",
+                isExpanded ? "flex-[5] lg:flex-[6]" : "flex-[1] min-h-[70px] md:min-h-0 min-w-0 md:min-w-[80px]"
               )}
               onMouseEnter={() => setHoveredIndex(index)}
               onClick={() => setHoveredIndex(index)}
@@ -79,14 +79,14 @@ export default function ProjectsSection() {
                 isExpanded ? "opacity-0" : "opacity-100"
               )} />
 
-              {/* Collapsed Vertical Title */}
+              {/* Collapsed Title */}
               <div 
                 className={cn(
                   "absolute inset-0 flex items-center justify-center transition-opacity duration-500",
                   isExpanded ? "opacity-0 pointer-events-none" : "opacity-100 delay-200"
                 )}
               >
-                <div className="whitespace-nowrap -rotate-90 text-xl font-display font-medium tracking-wider text-text-muted">
+                <div className="whitespace-nowrap md:-rotate-90 text-lg md:text-xl font-display font-medium tracking-wider text-text-muted">
                   {project.title}
                 </div>
               </div>
