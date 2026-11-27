@@ -85,7 +85,7 @@ export default function HeroSection() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-4">
               <a 
-                href="https://anubhavchoubey.com/resume.pdf" 
+                href="https://github.com/RAJRAUT2324/Raj_Raut/blob/main/src/assets/Raj_Raut_Resume.pdf" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="px-8 py-3.5 rounded-full bg-[var(--text-main)] text-[var(--bg-main)] font-medium hover:scale-105 transition-transform"
